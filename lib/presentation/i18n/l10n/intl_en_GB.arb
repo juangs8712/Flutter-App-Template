@@ -1,0 +1,55 @@
+{
+    "@@locale": "en_GB",
+    
+
+    "login_email"             : "Email",
+    "login_enter_credentials" : "Enter your credentials to access your account",
+    "login_enter_your_phone"  : "Enter your phone number to receive a verification code",
+    "login_forgot_password"   : "Forgot password?",
+    "login_have_no_account"   : "Don't have an account?",
+    "login_password"          : "Password",
+    "login_register_here"     : "Register here",
+    "login_resend_code"       : "Resend code",
+    "login_send_code"         : "Send code",
+    "login_send_reset_link"   : "Send reset link",
+    "login_sign_in"           : "Sign in",
+    "login_signin_with_email" : "Sign in with email",
+    "login_signin_with_phone" : "Sign in with phone",
+    "login_validating_jwt"    : "Loading your session...",
+    "login_logout"            : "Log out",
+
+    "onboarding1_title"         : "Discover",
+    "onboarding1_description"   : "Search tasty offers near you at 1000s of UK restaurants, pizza delivery chains, coffee shops, cinemas, and more.",
+    "onboarding2_title"         : "Our partners",
+    "onboarding2_description"   : "Save at tons of big-name chains you know and love plus thousands of charming independent restaurants.",
+    "onboarding3_title"         : "Stay in the loop",
+    "onboarding3_description"   : "Don't miss a thing. Turn on notifications to be one of the first to know about our latest offers.",
+    "onboarding4_title"         : "Your digital card",
+    "onboarding4_description"   : "Tap 'Use card' to show your tastecard and save at restaurants, coffee shops and more. Then go ahead and log your savings.",
+    "onboarding5_title"         : "Keep it relevant",
+    "onboarding5_description"   : "Update your settings to make sure we only show you news and offers that you'll find interesting.",
+
+    "otp_verify_code"       : "Verify code",
+    "otp_resend_code"       : "Resend code",
+    "otp_enter_code"        : "Enter the verification code sent to your phone",
+
+
+    "register_create_account"     : "Create account",
+    "register_name"               : "Name*",
+    "register_email"              : "Email*",
+    "register_password"           : "Password*",
+    "register_confirm_password"   : "Confirm Password*",
+    "register_with_phone"         : "Register with phone",
+    "register_with_email"         : "Register with email",
+    "register_already_registered" : "Already have an account?",
+    "register_sign_in_here"       : "Sign in here",
+    "register_sign_in_with_phone" : "Sign in with phone",
+    "register_fill_details"       : "Fill in your details to create your account with phone number",
+    "register_full_name"          : "Full name*",
+    "register_your_full_name"     : "Your full name",
+    "register_phone_number"       : "Phone number",
+    "register_send_verification"  : "Send Verification Code",
+    
+    "user_role_user"       : "User",
+    "user_role_admin"      : "Admin"
+}
