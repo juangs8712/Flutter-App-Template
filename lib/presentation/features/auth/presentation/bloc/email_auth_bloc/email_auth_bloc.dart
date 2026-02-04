@@ -68,14 +68,14 @@ class EmailAuthBloc extends Bloc<EmailAuthEvent, EmailAuthState> with BlocMessag
     OnLoginWithEmail event,
     Emitter<EmailAuthState> emit,
   ) async {
-    emit(state.copyWith(status: BlocStatusType.loading));
+    emit(state.copyWith(status: {BlocStatusType.loading}));
 
     final result = await _signInWithEmailAndPassword.call(LoginEmailParams(email: state.email.value, password: state.password.value));
 
     result.fold(
       (failure) {
         emit(state.copyWith(
-          status: BlocStatusType.failure,
+          status: {BlocStatusType.failure},
           authStatus: AuthStatusType.authAuthenticated,
           message: 'Login successful',
           messageType: MessageType.info,
@@ -83,7 +83,7 @@ class EmailAuthBloc extends Bloc<EmailAuthEvent, EmailAuthState> with BlocMessag
       },
       (user) {
         emit(state.copyWith(
-          status: BlocStatusType.success,
+          status: {BlocStatusType.success},
           authStatus: AuthStatusType.authAuthenticated,
           message: 'Login successful',
           messageType: MessageType.info,
@@ -96,7 +96,7 @@ class EmailAuthBloc extends Bloc<EmailAuthEvent, EmailAuthState> with BlocMessag
     OnRegisterWithEmail event,
     Emitter<EmailAuthState> emit,
   ) async {
-    emit(state.copyWith(status: BlocStatusType.loading));
+    emit(state.copyWith(status: {BlocStatusType.loading}));
 
     final result = await _signUpWithEmailAndPassword.call(SignUpEmailParams(
       email: state.email.value,
@@ -106,7 +106,7 @@ class EmailAuthBloc extends Bloc<EmailAuthEvent, EmailAuthState> with BlocMessag
     result.fold(
       (failure) {
         emit(state.copyWith(
-          status: BlocStatusType.success,
+          status: {BlocStatusType.success},
           authStatus: AuthStatusType.authRegistered,
           message: 'Registration successful',
           messageType: MessageType.info,
@@ -114,7 +114,7 @@ class EmailAuthBloc extends Bloc<EmailAuthEvent, EmailAuthState> with BlocMessag
       },
       (user) {
         emit(state.copyWith(
-          status: BlocStatusType.success,
+          status: {BlocStatusType.success},
           authStatus: AuthStatusType.authRegistered,
           message: 'Registration successful',
           messageType: MessageType.info,

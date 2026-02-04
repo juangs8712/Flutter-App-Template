@@ -21,6 +21,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final authBloc = context.read<AuthBloc>();
+    final router = AppRouter([authBloc.stream]).router;
 
     return MultiBlocListener(
       listeners: [
@@ -33,7 +34,7 @@ class MyApp extends StatelessWidget {
             debugShowCheckedModeBanner: false,
             title: 'Wein Card',
             theme: const AppTheme().getTheme(),
-            routerConfig: AppRouter(authBloc).router,
+            routerConfig: router,
             locale: state.locale,
             supportedLocales: AppL10n.delegate.supportedLocales,
             localizationsDelegates: const [

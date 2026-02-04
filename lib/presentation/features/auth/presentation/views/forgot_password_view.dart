@@ -73,7 +73,7 @@ class ForgotPasswordView extends StatelessWidget {
                   // regresar al login
                   Center(
                     child: TextButton(
-                      onPressed: () => context.go(AppRouter.loginWithEmail.route),
+                      onPressed: () => context.go(AppRouter.loginWithEmail.fullPath),
                       child: Text(
                         l10n.login_sign_in,
                         style: textTheme.titleSmall?.copyWith(color: theme.colorScheme.onPrimaryContainer),

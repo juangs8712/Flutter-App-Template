@@ -286,7 +286,7 @@ class _OnboardingCompletedWidgetState extends State<_OnboardingCompletedWidget> 
                     onPressed: () async{
                       final go = context.go;
                       await settingsRepository.save(AppConst.firstRun, false);
-                      go(AppRouter.loginWithPhone.route );
+                      go(AppRouter.loginWithPhone.fullPath );
                     },
                     child: Text(l10n.login_sign_in),
                   ),
@@ -300,7 +300,7 @@ class _OnboardingCompletedWidgetState extends State<_OnboardingCompletedWidget> 
                     onPressed: () async{
                       final go = context.go;
                       await settingsRepository.save(AppConst.firstRun, false);
-                      go(AppRouter.registerWithPhone.route );
+                      go(AppRouter.registerWithPhone.fullPath );
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: theme.primaryColorDark

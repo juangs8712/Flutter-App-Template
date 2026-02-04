@@ -98,7 +98,7 @@ class RegisterWithPhoneView extends StatelessWidget {
                       SizedBox(
                         width: double.infinity,
                         child: ElevatedButton.icon(
-                          onPressed: () => context.go(AppRouter.registerWithEmail.route),
+                          onPressed: () => context.go(AppRouter.registerWithEmail.fullPath),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: theme.primaryColorDark,
                             foregroundColor: theme.primaryColorLight,
@@ -133,7 +133,7 @@ class RegisterWithPhoneView extends StatelessWidget {
                                 ),
                               ),
                               onPressed: () =>
-                                  context.go(AppRouter.loginWithPhone.route),
+                                  context.go(AppRouter.loginWithPhone.fullPath),
                             ),
                           ],
                         ),

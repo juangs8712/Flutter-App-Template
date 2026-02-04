@@ -6,7 +6,7 @@ class AuthState extends Equatable with AuthStatusMixin, BlocStatusMixin, Message
   @override
   final AuthStatusType authStatus;
   @override
-  final BlocStatusType status;
+  final Iterable<BlocStatusType> status;
   @override
   final String message;
   @override
@@ -20,7 +20,7 @@ class AuthState extends Equatable with AuthStatusMixin, BlocStatusMixin, Message
   // -----------------------------------------------------
   const AuthState({
     this.authStatus = AuthStatusType.authUnauthenticated,
-    this.status = BlocStatusType.initial,
+    this.status = const <BlocStatusType>{BlocStatusType.initial},
     this.message = '',
     this.messageType = MessageType.info,
     this.authMethod  = AuthMethod.firebase,
@@ -30,14 +30,14 @@ class AuthState extends Equatable with AuthStatusMixin, BlocStatusMixin, Message
   @override
   AuthState copyWith({
     AuthStatusType? authStatus,
-    BlocStatusType? status,
+    Set<BlocStatusType>? status,
     String? message,
     MessageType? messageType,
     AuthMethod? authMethod,
   }) {
     return AuthState(
       authStatus  : authStatus  ?? this.authStatus,
-      status      : status      ?? this.status,
+      status      : updateStatus(status) ?? this.status,
       message     : message     ?? this.message,
       messageType : messageType ?? this.messageType,
       authMethod  : authMethod  ?? this.authMethod,

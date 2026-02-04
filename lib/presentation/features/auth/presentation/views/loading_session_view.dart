@@ -25,7 +25,7 @@ class LoadingSessionView extends StatelessWidget {
       final settingsRepository = getIt<SettingsRepository>();
       final firstRun = settingsRepository.get(AppConst.firstRun) ?? true;
       if ( firstRun ) {
-        context.go( AppRouter.onboarding.route );
+        context.go( AppRouter.onboarding.fullPath );
       } else {
         context.read<AuthBloc>().add(const OnValidateJwt());
       }

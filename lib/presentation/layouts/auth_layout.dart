@@ -48,7 +48,7 @@ class AuthLayout extends StatelessWidget {
           // * AuthBloc Listener
           BlocListener<AuthBloc, AuthState>(
             listener: (context, state) {
-              if ( state.isAuthAuthenticated ) context.go( AppRouter.home.route );
+              if ( state.isAuthAuthenticated ) context.go( AppRouter.home.fullPath );
               if ( state.isAuthLogin ) context.read<FBPhoneAuthBloc>().add(const OnValidatePhoneAuthentication());
             },
           ),
@@ -57,12 +57,12 @@ class AuthLayout extends StatelessWidget {
           BlocListener<FBPhoneAuthBloc, FBPhoneAuthState>(
             listenWhen: (previous, current) => previous.authStatus != current.authStatus,
             listener: (context, state) async {
-              if ( state.isAuthValidatingPhone ) context.go(AppRouter.otp.route);
-              if ( state.isAuthLogin )           context.go(AppRouter.loginWithPhone.route);
+              if ( state.isAuthValidatingPhone ) context.go(AppRouter.otp.fullPath);
+              if ( state.isAuthLogin )           context.go(AppRouter.loginWithPhone.fullPath);
               
               if ( state.isAuthAuthenticated ){
                 context.read<AuthBloc>().add(const OnSetAuthenticated(AuthMethod.firebase));
-                context.go(AppRouter.home.route);
+                context.go(AppRouter.home.fullPath);
               }
             },
           ),

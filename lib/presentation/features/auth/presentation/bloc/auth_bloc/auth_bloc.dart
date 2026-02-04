@@ -53,7 +53,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with BlocMessageHandling<AuthE
   ) async {
     emit(state.copyWith(
       authStatus: AuthStatusType.authAuthenticated,
-      status: BlocStatusType.success,
+      status: const {BlocStatusType.success},
     ));
   }
   // -----------------------------------------------------
@@ -65,7 +65,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with BlocMessageHandling<AuthE
 
     emit(state.copyWith(
       authStatus: AuthStatusType.authUnauthenticated,
-      status: BlocStatusType.success,
+      status: const {BlocStatusType.success},
     ));
   }
   // -----------------------------------------------------

@@ -18,10 +18,8 @@ class AppL10n {
   static AppL10n? _current;
 
   static AppL10n get current {
-    assert(
-      _current != null,
-      'No instance of AppL10n was loaded. Try to initialize the AppL10n delegate before accessing AppL10n.current.',
-    );
+    assert(_current != null,
+        'No instance of AppL10n was loaded. Try to initialize the AppL10n delegate before accessing AppL10n.current.');
     return _current!;
   }
 
@@ -43,10 +41,8 @@ class AppL10n {
 
   static AppL10n of(BuildContext context) {
     final instance = AppL10n.maybeOf(context);
-    assert(
-      instance != null,
-      'No instance of AppL10n present in the widget tree. Did you add AppL10n.delegate in localizationsDelegates?',
-    );
+    assert(instance != null,
+        'No instance of AppL10n present in the widget tree. Did you add AppL10n.delegate in localizationsDelegates?');
     return instance!;
   }
 
@@ -56,7 +52,12 @@ class AppL10n {
 
   /// `Email`
   String get login_email {
-    return Intl.message('Email', name: 'login_email', desc: '', args: []);
+    return Intl.message(
+      'Email',
+      name: 'login_email',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Enter your credentials to access your account`
@@ -101,7 +102,12 @@ class AppL10n {
 
   /// `Password`
   String get login_password {
-    return Intl.message('Password', name: 'login_password', desc: '', args: []);
+    return Intl.message(
+      'Password',
+      name: 'login_password',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Register here`
@@ -146,7 +152,12 @@ class AppL10n {
 
   /// `Sign in`
   String get login_sign_in {
-    return Intl.message('Sign in', name: 'login_sign_in', desc: '', args: []);
+    return Intl.message(
+      'Sign in',
+      name: 'login_sign_in',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Sign in with email`
@@ -181,7 +192,12 @@ class AppL10n {
 
   /// `Log out`
   String get login_logout {
-    return Intl.message('Log out', name: 'login_logout', desc: '', args: []);
+    return Intl.message(
+      'Log out',
+      name: 'login_logout',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Discover`
@@ -326,12 +342,22 @@ class AppL10n {
 
   /// `Name*`
   String get register_name {
-    return Intl.message('Name*', name: 'register_name', desc: '', args: []);
+    return Intl.message(
+      'Name*',
+      name: 'register_name',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Email*`
   String get register_email {
-    return Intl.message('Email*', name: 'register_email', desc: '', args: []);
+    return Intl.message(
+      'Email*',
+      name: 'register_email',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Password*`
@@ -456,12 +482,22 @@ class AppL10n {
 
   /// `User`
   String get user_role_user {
-    return Intl.message('User', name: 'user_role_user', desc: '', args: []);
+    return Intl.message(
+      'User',
+      name: 'user_role_user',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Admin`
   String get user_role_admin {
-    return Intl.message('Admin', name: 'user_role_admin', desc: '', args: []);
+    return Intl.message(
+      'Admin',
+      name: 'user_role_admin',
+      desc: '',
+      args: [],
+    );
   }
 }
 

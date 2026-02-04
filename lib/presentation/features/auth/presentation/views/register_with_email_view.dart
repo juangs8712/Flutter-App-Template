@@ -102,7 +102,7 @@ class RegisterWithEmailView extends StatelessWidget {
                             Icons.app_registration,
                             color: Colors.white,
                           ),
-                          onPressed: (state.status.isLoading || state.isNotValid)
+                          onPressed: (state.isLoading || state.isNotValid)
                             ? null
                             : () => emailAuthBloc.add(const OnRegisterWithEmail())
                             // : ()=> registerBloc.add(OnRegister()),
@@ -122,7 +122,7 @@ class RegisterWithEmailView extends StatelessWidget {
                             color: Colors.white,
                           ),
                           style: _acceptStyle(context),
-                          onPressed: ()=> context.push(AppRouter.registerWithPhone.route),
+                          onPressed: ()=> context.push(AppRouter.registerWithPhone.fullPath),
                         ),
                       ),
 
@@ -140,7 +140,7 @@ class RegisterWithEmailView extends StatelessWidget {
                               ),
                               onPressed: () {
                                 context.read<EmailAuthBloc>().add(const OnResetFormFields());
-                                context.go(AppRouter.loginWithEmail.route);
+                                context.go(AppRouter.loginWithEmail.fullPath);
                               },
                             )
                           ],

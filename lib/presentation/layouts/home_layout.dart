@@ -20,7 +20,7 @@ class HomeLayout extends StatelessWidget {
       body: BlocListener<AuthBloc, AuthState>(
         listener: (context, state) {
           if ( state.isAuthUnauthenticated ) {
-            context.go(AppRouter.loginWithPhone.route);
+            context.go(AppRouter.loginWithPhone.fullPath);
           }
         },
         child: child,
@@ -30,16 +30,16 @@ class HomeLayout extends StatelessWidget {
         listener: (context, state) {
           switch (state.selectedIndex) {
             case 0:
-              context.go(AppRouter.home.route);
+              context.go(AppRouter.home.fullPath);
               break;
             case 1:
-              context.go(AppRouter.search.route);
+              context.go(AppRouter.search.fullPath);
               break;
             case 2:
-              context.go(AppRouter.messages.route);
+              context.go(AppRouter.messages.fullPath);
               break;
             case 3:
-              context.go(AppRouter.account.route);
+              context.go(AppRouter.account.fullPath);
               break;
           }
         },

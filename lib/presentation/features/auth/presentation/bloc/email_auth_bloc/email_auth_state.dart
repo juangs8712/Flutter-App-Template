@@ -12,7 +12,7 @@ final class EmailAuthState extends Equatable with BlocStatusMixin, MessageStateM
   @override
   final AuthStatusType authStatus;
   @override
-  final BlocStatusType status;
+  final Iterable<BlocStatusType> status;
   @override
   final String message;
   @override
@@ -34,7 +34,7 @@ final class EmailAuthState extends Equatable with BlocStatusMixin, MessageStateM
   // -----------------------------------------------------
   const EmailAuthState({
     this.authStatus      = AuthStatusType.authUnauthenticated,
-    this.status          = BlocStatusType.initial,
+    this.status          = const <BlocStatusType>{BlocStatusType.initial},
     this.message         = '',
     this.messageType     = MessageType.info,
     this.name            = const FormString.pure(),
@@ -47,7 +47,7 @@ final class EmailAuthState extends Equatable with BlocStatusMixin, MessageStateM
   @override
   EmailAuthState copyWith({
     AuthStatusType? authStatus,
-    BlocStatusType? status,
+    Set<BlocStatusType>? status,
     String? message,
     MessageType? messageType,
     FormString? name,
@@ -58,7 +58,7 @@ final class EmailAuthState extends Equatable with BlocStatusMixin, MessageStateM
   }) {
     return EmailAuthState(
       authStatus      : authStatus      ?? this.authStatus,
-      status          : status          ?? this.status,
+      status          : updateStatus(status) ?? this.status,
       message         : message         ?? this.message,
       messageType     : messageType     ?? this.messageType,
       name            : name            ?? this.name,

@@ -26,12 +26,14 @@ class FilePayload extends Equatable{
       fileBytesStr = base64Encode(fileBytes!);
     }
 
-    return {
+    final data = {
       'filePath': filePath,
       if (fileName != null)     'fileName': fileName,
-      if (fileBytesStr != null) 'fileBytes': fileBytesStr,
+      'fileBytes': ? fileBytesStr,
       if (mimeType != null)     'mimeType': mimeType,
     };
+
+    return data;
   }
   // -----------------------------------------------------
   factory FilePayload.fromMap(Map<String, dynamic> map) {

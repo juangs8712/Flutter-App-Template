@@ -46,12 +46,12 @@ class FBPhoneAuthBloc extends Bloc<FBPhoneAuthEvent, FBPhoneAuthState> with
     final user = FirebaseAuth.instance.currentUser;
     if ( user != null ) {
       add(_OnUpdateState(state.copyWith(
-        status: BlocStatusType.success,
+        status: {BlocStatusType.success},
         authStatus: AuthStatusType.authAuthenticated,
       )));
     }else{
       add(_OnUpdateState(state.copyWith(
-        status: BlocStatusType.success,
+        status: {BlocStatusType.success},
         authStatus: AuthStatusType.authLogin,
       )));
     }
@@ -75,7 +75,7 @@ class FBPhoneAuthBloc extends Bloc<FBPhoneAuthEvent, FBPhoneAuthState> with
     OnSentSmsRequest event,
     Emitter<FBPhoneAuthState> emit,
   ) async {
-    emit(state.copyWith(status: BlocStatusType.loading));
+    emit(state.copyWith(status: {BlocStatusType.loading}));
 
     final phoneNumber = state.dialCode.dialCode + state.phoneNumber.value;
     // final result = await _signInWithPhoneNumber(SignInPhoneParams(phoneNumber: phoneNumber));
@@ -96,7 +96,7 @@ class FBPhoneAuthBloc extends Bloc<FBPhoneAuthEvent, FBPhoneAuthState> with
     await FirebaseAuth.instance.signInWithCredential(credential);
 
     add(_OnUpdateState(state.copyWith(
-      status: BlocStatusType.success,
+      status: {BlocStatusType.success},
       message: 'Phone number verified successfully',
       messageType: MessageType.info,
     )));
@@ -105,7 +105,7 @@ class FBPhoneAuthBloc extends Bloc<FBPhoneAuthEvent, FBPhoneAuthState> with
   void _verificationFailed(FirebaseAuthException e) async {
     log(messages: ['Verification failed: ${e.message}']);
     add (_OnUpdateState(state.copyWith(
-      status: BlocStatusType.failure,
+      status: {BlocStatusType.failure},
       message: e.message ?? 'Phone number verification failed',
       messageType: MessageType.error,
     )));
@@ -115,7 +115,7 @@ class FBPhoneAuthBloc extends Bloc<FBPhoneAuthEvent, FBPhoneAuthState> with
     log(messages: ['Code sent: $verificationId']);
 
     add(_OnUpdateState(state.copyWith(
-      status         : BlocStatusType.success,
+      status         : {BlocStatusType.success},
       authStatus     : AuthStatusType.authValidatingPhone,
       verificationId : verificationId,
       message        : 'SMS code sent to ${state.phoneNumber.value}',
@@ -141,14 +141,14 @@ class FBPhoneAuthBloc extends Bloc<FBPhoneAuthEvent, FBPhoneAuthState> with
   ) async {
     if ( state.verificationId.isEmpty) {
       emit(state.copyWith(
-        status      : BlocStatusType.failure,
+        status      : {BlocStatusType.failure},
         message     : 'Verification ID is empty. Please request a new code.',
         messageType : MessageType.error,
       ));
       return;
     }
     
-    emit(state.copyWith(status: BlocStatusType.loading));
+    emit(state.copyWith(status: {BlocStatusType.loading}));
 
     try {
       PhoneAuthCredential credential = PhoneAuthProvider.credential(
@@ -160,7 +160,7 @@ class FBPhoneAuthBloc extends Bloc<FBPhoneAuthEvent, FBPhoneAuthState> with
       await FirebaseAuth.instance.signInWithCredential(credential);
       
       emit(state.copyWith(
-        status      : BlocStatusType.success,
+        status      : {BlocStatusType.success},
         message     : 'Phone number verified successfully',
         authStatus  : AuthStatusType.authAuthenticated,
         messageType : MessageType.info,
@@ -171,13 +171,13 @@ class FBPhoneAuthBloc extends Bloc<FBPhoneAuthEvent, FBPhoneAuthState> with
         'Failed to sign in: ${e.message}'
       ]);
       emit(state.copyWith(
-        status      : BlocStatusType.failure,
+        status      : {BlocStatusType.failure},
         message     : e.message ?? 'Phone number verification failed',
         messageType : MessageType.error,
       ));
     } catch (e){
       emit(state.copyWith(
-        status      : BlocStatusType.failure,
+        status      : {BlocStatusType.failure},
         message     : 'Phone number verification failed',
         messageType : MessageType.error,
       ));

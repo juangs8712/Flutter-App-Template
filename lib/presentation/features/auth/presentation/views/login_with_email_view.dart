@@ -131,7 +131,7 @@ class _LoginWithEmailViewState extends State<LoginWithEmailView> {
                             color: Colors.white,
                           ),
                           style: _acceptStyle(context),
-                          onPressed: ()=> context.push( AppRouter.loginWithPhone.route ),
+                          onPressed: ()=> context.push( AppRouter.loginWithPhone.fullPath ),
                         ),
                       ),
                       const SizedBox(),
@@ -156,7 +156,7 @@ class _LoginWithEmailViewState extends State<LoginWithEmailView> {
                                     _emailController.text = '';
                                     _passwordController.text = '';
                                     context.read<EmailAuthBloc>().add(const OnResetFormFields());
-                                    context.push( AppRouter.registerWithEmail.route );
+                                    context.push( AppRouter.registerWithEmail.fullPath );
                                   },
                                 )
                               ],
@@ -166,7 +166,7 @@ class _LoginWithEmailViewState extends State<LoginWithEmailView> {
                           // Forgot password link
                           Center(
                             child: TextButton(
-                              onPressed: () => context.go(AppRouter.forgotPassword.route),
+                              onPressed: () => context.go(AppRouter.forgotPassword.fullPath),
                               child: Text( 
                                 l10n.login_forgot_password,
                                 style: textTheme.titleSmall?.copyWith(color: theme.colorScheme.onPrimaryContainer),
