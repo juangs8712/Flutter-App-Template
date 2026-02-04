@@ -1,6 +1,6 @@
 
-part of '../inputs.dart';
-
+import 'package:flutter/services.dart' 
+    show TextEditingValue, TextInputFormatter, TextSelection;
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 /// InputFormatterInt allow to enter only int values in a TextField widget.
 /// 

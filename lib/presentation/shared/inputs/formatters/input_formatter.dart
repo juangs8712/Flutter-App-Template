@@ -1,5 +1,6 @@
 
-part of '../inputs.dart';
+import 'package:flutter/services.dart' 
+    show FilteringTextInputFormatter;
 
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 class InputFormatters{

@@ -1,5 +1,5 @@
-
-part of '../inputs.dart';
+import 'package:flutter/services.dart' 
+    show TextEditingValue, TextInputFormatter, TextSelection;
 
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 class InputFormatterDouble extends TextInputFormatter {
